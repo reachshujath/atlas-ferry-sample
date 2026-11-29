@@ -25,3 +25,7 @@ You may use and adapt the fixture generator and its outputs for personal and com
 ## Free tileset for game projects
 
 [Canal Works](canal-works/) includes an original 32-pixel canal terrain set, eight quayside props and an editable Tiled map. [Download the complete kit](https://raw.githubusercontent.com/reachshujath/atlas-ferry-sample/main/canal-works/Canal-Works-1.0.zip).
+
+## Check two-way warp links
+
+[Warp Pair Check 1.0](warp_pair_check.py) finds missing destinations and return links in a Tiled JSON map. Save the script and run `python warp_pair_check.py level.tmj`. Each `Warp` object needs a `target` property of type `object` pointing to its partner. Run with `--help` for custom names and supported inputs. Free for personal and commercial game development.
