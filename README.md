@@ -29,3 +29,7 @@ You may use and adapt the fixture generator and its outputs for personal and com
 ## Check two-way warp links
 
 [Warp Pair Check 1.0](warp_pair_check.py) finds missing destinations and return links in a Tiled JSON map. Save the script and run `python warp_pair_check.py level.tmj`. Each `Warp` object needs a `target` property of type `object` pointing to its partner. Run with `--help` for custom names and supported inputs. Free for personal and commercial game development.
+
+## Scrolling background for side-scrollers
+
+[Meridian Observatory](meridian-observatory/) includes four original pixel-art layers, an editable Tiled map and an offline camera preview.
