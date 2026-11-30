@@ -33,3 +33,7 @@ You may use and adapt the fixture generator and its outputs for personal and com
 ## Scrolling background for side-scrollers
 
 [Meridian Observatory](meridian-observatory/) includes four original pixel-art layers, an editable Tiled map and an offline camera preview.
+
+## Share a map with its artwork
+
+[Map Handoff](map-handoff/) checks the files a Tiled map references and bundles them into a portable ZIP. The free offline utility includes a worked example using Canal Works.
