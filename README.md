@@ -37,3 +37,16 @@ You may use and adapt the fixture generator and its outputs for personal and com
 ## Share a map with its artwork
 
 [Map Handoff](map-handoff/) checks the files a Tiled map references and bundles them into a portable ZIP. The free offline utility includes a worked example using Canal Works.
+
+## Paint an animated GIF as a tile
+
+[Download GIF Tile Press 1.0](https://raw.githubusercontent.com/reachshujath/atlas-ferry-sample/main/gif_tile_press.py). This free offline converter makes a PNG sheet and a Tiled tileset. Each complete GIF frame becomes a tile cell. Paint tile 0 to play the loop. Use artwork you own or have permission to convert.
+
+With Python 3.9+ and Pillow installed, run:
+
+```sh
+python gif_tile_press.py --demo beacon.zip
+python gif_tile_press.py lamp.gif lamp.zip
+```
+
+The first command creates an original three-frame beacon you can use in a game. The second converts your own GIF. Extract the ZIP, keep both files together and open tile.tsj in Tiled. Positive frame delays are preserved. A missing or zero delay becomes 100 ms, and the tile loops indefinitely. For setup and size limits, run the script with --help after installing Pillow.
