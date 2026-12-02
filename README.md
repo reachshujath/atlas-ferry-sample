@@ -50,3 +50,17 @@ python gif_tile_press.py lamp.gif lamp.zip
 ```
 
 The first command creates an original three-frame beacon you can use in a game. The second converts your own GIF. Extract the ZIP, keep both files together and open tile.tsj in Tiled. Positive frame delays are preserved. A missing or zero delay becomes 100 ms, and the tile loops indefinitely. For setup and size limits, run the script with --help after installing Pillow.
+
+## Check a padded tile sheet before importing it
+
+[Download Atlas Border Inspector 1.0](https://raw.githubusercontent.com/reachshujath/atlas-ferry-sample/main/atlas_border_inspector.py). For a PNG with duplicated edge pixels, the inspector checks the actual padding and reports the tile size, margin and spacing to enter in Tiled. If an edge or corner differs, it identifies the first affected tile and pixel. Your source stays untouched.
+
+Install Python 3.9 or newer and Pillow (`python -m pip install Pillow`). Try the built-in clean and damaged samples, then check your sheet using its playable tile dimensions:
+
+```sh
+python atlas_border_inspector.py --demo
+python atlas_border_inspector.py terrain.png 16 16
+python atlas_border_inspector.py terrain.png 16 16 --border 2
+```
+
+A two-pixel border on each side gives margin 2 and spacing 4. The automatic check tries borders 1–8 and reports ambiguity if multiple grids fit. Use an explicit border for widths up to 16. Supports rectangular, fully filled grids of static PNG cells with symmetric padding and no extra gutters. A passing sheet can still show seams caused by engine sampling or camera settings.
