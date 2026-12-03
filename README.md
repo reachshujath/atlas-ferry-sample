@@ -64,3 +64,15 @@ python atlas_border_inspector.py terrain.png 16 16 --border 2
 ```
 
 A two-pixel border on each side gives margin 2 and spacing 4. The automatic check tries borders 1–8 and reports ambiguity if multiple grids fit. Use an explicit border for widths up to 16. Supports rectangular, fully filled grids of static PNG cells with symmetric padding and no extra gutters. A passing sheet can still show seams caused by engine sampling or camera settings.
+
+## Count tile use in a map
+
+[Tile Tally 1.0](tile_tally.py) counts every explicitly placed tile in a Tiled JSON map and sorts the report from least to most used. Each entry shows the tileset, local tile ID, tile-layer count and tile-object count. Rotated and flipped instances count toward the same tile.
+
+Download the script with GitHub’s **Download raw file** button. With Python 3.8+ installed, try `python tile_tally.py --demo`. For a worked example, extract [Canal Works](canal-works/) beside the script and run the command below from the directory containing both the script and the extracted map.
+
+```sh
+python tile_tally.py sample-quay.tmj
+```
+
+The Canal Works example contains 107 placements across 18 distinct tiles. Use array-based tile data (CSV layer format) and detach object templates on a copy before export. The report includes hidden layers and infinite-map chunks. Tiles that never appear and animation-only frames are outside its scope. No additional packages required.
