@@ -76,3 +76,16 @@ python tile_tally.py sample-quay.tmj
 ```
 
 The Canal Works example contains 107 placements across 18 distinct tiles. Use array-based tile data (CSV layer format) and detach object templates on a copy before export. The report includes hidden layers and infinite-map chunks. Tiles that never appear and animation-only frames are outside its scope. No additional packages required.
+
+## Export a route as waypoints
+
+[Route Waypoints 1.0](route_waypoints.py) converts each polyline on an orthogonal Tiled JSON map into an ordered list of map pixels, grid cells and cumulative pixel distances. Use the output for patrol routes, moving platforms or camera paths. Object rotation and group and layer offsets are applied before grid conversion. Coordinates increase rightward and downward.
+
+Download the script using **Download raw file**. With Python 3.8+ installed, try the built-in route or supply your own map:
+
+```sh
+python route_waypoints.py --demo
+python route_waypoints.py level.tmj
+```
+
+The demo turns a three-point path through 90 degrees. Its exported pixels are (32, 8), (32, 24) and (0, 24), at distances 0, 16 and 48 pixels. The tool prints JSON and leaves the map untouched. Hidden layers are included. Use standalone polyline objects, detaching templates on a copy before export. Coordinates describe the authored map, before any camera parallax or game-engine transforms.
