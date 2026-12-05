@@ -89,3 +89,11 @@ python route_waypoints.py level.tmj
 ```
 
 The demo turns a three-point path through 90 degrees. Its exported pixels are (32, 8), (32, 24) and (0, 24), at distances 0, 16 and 48 pixels. The tool prints JSON and leaves the map untouched. Hidden layers are included. Use standalone polyline objects, detaching templates on a copy before export. Coordinates describe the authored map, before any camera parallax or game-engine transforms.
+
+## Review map notes during a playtest
+
+[Map Note Checklist 1.0](map_note_checklist.html) reads a Tiled JSON map and turns its nonempty text objects into a printable checklist. Download the HTML file with GitHub’s **Download raw file** button, then open the saved file in a desktop browser. Choose **Try sample map** for a two-task harbor playtest, or open your own .tmj or .json file (up to 8 MiB).
+
+Select a layer to show its notes. Each note has an object ID, layer path and layer-local pixel coordinates so you can find it in the editor. Tick items as you test, then choose **Save checklist (.txt)** or **Print** for the visible selection. Checkmarks survive layer changes during the session. Save your results before loading another map or closing the page.
+
+Hidden layers are included. Template instances are counted and skipped. Detach them on a copy to include inherited text. The tool runs offline without dependencies and leaves the map untouched. Free for personal and commercial use. AI-assisted development.
