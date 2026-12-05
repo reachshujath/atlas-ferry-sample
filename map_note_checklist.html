@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Map Note Checklist</title>
+<style>
+*{box-sizing:border-box}body{max-width:50rem;margin:0 auto;padding:2rem 1.25rem;color:#172d33;background:#f7f5ee;font:1rem/1.55 system-ui,sans-serif}h1{font-size:clamp(2rem,7vw,3.5rem);margin:0;letter-spacing:-.05em}p{max-width:62ch}button,select,input{font:inherit}button,select{border:1px solid #687d7e;border-radius:.35rem;background:white;color:#172d33;padding:.45rem .7rem}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}.controls{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin:1rem 0}label.note{display:flex;gap:.8rem;background:white;border-left:4px solid #29756c;padding:.85rem;margin-bottom:.55rem;break-inside:avoid}input[type=checkbox]{width:1.2rem;height:1.2rem;flex:none;accent-color:#29756c}small{display:block;color:#496167}.body{display:block;white-space:pre-wrap;overflow-wrap:anywhere}.note:has(:checked) .body{text-decoration:line-through}#status{font-weight:600}@media print{body{background:white;padding:0}.controls,.help,#message{display:none}.note{border:1px solid #aaa!important}}
+</style>
+<h1>Map Note Checklist</h1>
+<p class="help">Open a Tiled JSON map to review its text objects. Choose the layer containing your notes, tick completed items and save the visible results before closing or switching maps. Files stay on this device.</p>
+<div class="controls"><label>Map <input id="file" type="file" accept=".tmj,.json"></label><button id="demo">Try sample map</button></div>
+<div class="controls"><label>Layer <select id="filter"></select></label><button id="save">Save checklist (.txt)</button><button id="print">Print</button></div>
+<h2 id="title">No map open</h2><p id="status" aria-live="polite"></p><p id="message" role="alert"></p><div id="list"></div>
+<script>
+"use strict";
+function collectNotes(map) {
+  if (map.type !== "map" || !Array.isArray(map.layers)) throw Error("Choose a Tiled JSON map with layers.");
+  const notes = [];
+  let templates = 0;
+  function walk(layers, parents, indices) {
+    layers.forEach((layer, i) => {
+      const path = [...parents, layer.name || "(unnamed layer)"];
+      const key = [...indices, i];
+      if (layer.type === "group") walk(layer.layers, path, key);
+      if (layer.type !== "objectgroup") return;
+      for (const obj of layer.objects) {
+        if (obj.template) { templates++; continue; }
+        const body = obj.text && obj.text.text;
+        if (typeof body !== "string" || !body.trim()) continue;
+        notes.push({layer:path.join(" / "), key:key.join("."), id:obj.id,
+          name:obj.name || "", x:obj.x, y:obj.y, body, done:false});
+      }
+    });
+  }
+  walk(map.layers, [], []);
+  return {notes, templates};
+}
+const byId = id => document.getElementById(id);
+let notes = [], mapName = "", request = 0;
+function visible() { return notes.filter(n => !byId("filter").value || n.key === byId("filter").value); }
+function locationText(n) { return n.layer + " · object " + n.id + " · layer-local pixels (" + n.x + ", " + n.y + ")" + (n.name ? " · " + n.name : ""); }
+function progress() {
+  const subset = visible();
+  byId("status").textContent = mapName ? subset.filter(n => n.done).length + " of " + subset.length + " visible notes completed" : "";
+  byId("save").disabled = byId("print").disabled = !subset.length;
+}
+function render() {
+  const list = byId("list");
+  list.replaceChildren();
+  for (const note of visible()) {
+    const label = document.createElement("label"), box = document.createElement("input");
+    label.className = "note"; box.type = "checkbox"; box.checked = note.done;
+    box.onchange = () => { note.done = box.checked; progress(); };
+    const wrap = document.createElement("span"), meta = document.createElement("small"), body = document.createElement("span");
+    meta.textContent = locationText(note); body.className = "body"; body.textContent = note.body;
+    wrap.append(meta, body); label.append(box, wrap); list.append(label);
+  }
+  progress();
+}
+function openMap(data, name) {
+  const result = collectNotes(data);
+  notes = result.notes; mapName = name;
+  const filter = byId("filter");
+  filter.replaceChildren(new Option("All layers", ""));
+  for (const [key, layer] of new Map(notes.map(n => [n.key, n.layer])))
+    filter.add(new Option(layer + " [" + key + "]", key));
+  byId("title").textContent = name;
+  byId("message").textContent = (notes.length ? "" : "No nonempty text objects found. ") +
+    (result.templates ? "Skipped " + result.templates + " template instance(s). Detach on a copy to include their text." : "");
+  render();
+}
+function report(name, subset) {
+  return [name, "", ...subset.map(n => (n.done ? "[x] " : "[ ] ") + n.body + "\n    " + locationText(n))].join("\n\n");
+}
+byId("file").onchange = async event => {
+  const file = event.target.files[0];
+  if (!file) return;
+  const token = ++request;
+  try {
+    if (file.size > 8*1024*1024) throw Error("Choose a map under 8 MiB.");
+    const data = JSON.parse((await file.text()).replace(/^\uFEFF/,""));
+    if (token === request) openMap(data, file.name);
+  } catch (e) {
+    if (token === request) byId("message").textContent = "Could not load " + file.name + ". " + e.message;
+  } finally { if (token === request) event.target.value = ""; }
+};
+byId("demo").onclick = () => {
+  request++;
+  const layer = (name,id,text) => ({type:"objectgroup",name,objects:[{id,name:"",x:16*id,y:32,text:{text}}]});
+  openMap({type:"map",layers:[{type:"group",name:"Harbor",layers:[
+    layer("Movement",1,"Jump from the quay to the skiff. Check the landing at both tide levels."),
+    layer("Audio",2,"Walk beneath the crane. Check that its motor fades after leaving the yard.")]}]}, "Harbor playtest");
+};
+byId("filter").onchange = render;
+byId("print").onclick = () => window.print();
+byId("save").onclick = () => {
+  const url = URL.createObjectURL(new Blob([report(mapName, visible())], {type:"text/plain;charset=utf-8"}));
+  const a = document.createElement("a"); a.href = url; a.download = "map-note-checklist.txt"; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 3000);
+};
+byId("filter").add(new Option("All layers", "")); progress();
+</script></html>
