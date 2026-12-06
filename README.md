@@ -97,3 +97,15 @@ The demo turns a three-point path through 90 degrees. Its exported pixels are (3
 Select a layer to show its notes. Each note has an object ID, layer path and layer-local pixel coordinates so you can find it in the editor. Tick items as you test, then choose **Save checklist (.txt)** or **Print** for the visible selection. Checkmarks survive layer changes during the session. Save your results before loading another map or closing the page.
 
 Hidden layers are included. Template instances are counted and skipped. Detach them on a copy to include inherited text. The tool runs offline without dependencies and leaves the map untouched. Free for personal and commercial use. AI-assisted development.
+
+## Export tile IDs and sprite rectangles
+
+[Atlas Region Index 1.0](atlas_region_index.py) turns a single-image Tiled JSON tileset into a CSV lookup table for a game renderer. Each row gives the zero-based local tile ID, top-left pixel x and y, width and height. Margin, spacing and partial final rows are supported. Download the script using **Download raw file** and run it with Python 3.8 or newer. It uses the standard library and works offline.
+
+```sh
+python atlas_region_index.py --demo
+python atlas_region_index.py canal-works.tsj > regions.csv
+python atlas_region_index.py canal-works.tsj --pixel 40 12
+```
+
+Use a fresh output filename for the CSV. The last command finds the rectangle containing a pixel measured from the top-left of the sheet. On the Canal Works tileset it returns local ID 1 at (32, 0), size 32 × 32. A pixel in padding or an empty cell returns exit code 1. The tool reads the dimensions declared in a standalone TSJ. Image collections, packed irregular sprites and map-global IDs are outside its scope. Free for personal and commercial use. AI-assisted development.
