@@ -109,3 +109,17 @@ python atlas_region_index.py canal-works.tsj --pixel 40 12
 ```
 
 Use a fresh output filename for the CSV. The last command finds the rectangle containing a pixel measured from the top-left of the sheet. On the Canal Works tileset it returns local ID 1 at (32, 0), size 32 × 32. A pixel in padding or an empty cell returns exit code 1. The tool reads the dimensions declared in a standalone TSJ. Image collections, packed irregular sprites and map-global IDs are outside its scope. Free for personal and commercial use. AI-assisted development.
+
+## Use a Tiled layer in a C game
+
+[Grid to C 1.0](grid_to_c.py) exports a tile layer to a C99 header. Download the raw Python file and run these commands with Python 3.8+ in a terminal. Choose a fresh filename when redirecting output.
+
+```sh
+python grid_to_c.py --demo --layer 1
+python grid_to_c.py level.tmj --list
+python grid_to_c.py level.tmj --layer 1 --name quay > quay.h
+```
+
+Replace 1 with the layer ID printed by `--list`. Include `"quay.h"` in your C source and read `grid_quay[row][column]`. A value of −1 marks an empty cell. Other values are zero-based local sprite indices. The demo produces two rows, `{0, 1, -1}` and `{-1, 2, 0}`.
+
+Use one tileset, a finite map and uncompressed JSON array layer data. Flipped or rotated tiles are rejected. Coordinates are relative to the selected layer. The converter reads map data only and does not validate the artwork. No packages or Tiled plugins required. Free for personal and commercial use. AI-assisted development.
