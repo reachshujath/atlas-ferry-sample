@@ -123,3 +123,11 @@ python grid_to_c.py level.tmj --layer 1 --name quay > quay.h
 Replace 1 with the layer ID printed by `--list`. Include `"quay.h"` in your C source and read `grid_quay[row][column]`. A value of −1 marks an empty cell. Other values are zero-based local sprite indices. The demo produces two rows, `{0, 1, -1}` and `{-1, 2, 0}`.
 
 Use one tileset, a finite map and uncompressed JSON array layer data. Flipped or rotated tiles are rejected. Coordinates are relative to the selected layer. The converter reads map data only and does not validate the artwork. No packages or Tiled plugins required. Free for personal and commercial use. AI-assisted development.
+
+## Place event IDs on a map image
+
+[Cell Overlay 1.0](cell_overlay.html) is a free offline worksheet for level designers. Download the raw HTML file and open it in a desktop browser. Choose a PNG of your orthogonal map and enter the tile width and height in pixels. The grid must divide the image exactly. You can also experiment on the blank grid.
+
+Click a cell or enter its zero-based column and row. Enter a dialogue or event ID of up to 12 digits and choose **Save cell**. To erase, save a blank value. Map and tile dimensions lock while entries exist. **Export CSV** saves one row per map row with empty cells intact. IDs such as 007 retain their digits in the CSV file. Import columns as text in a spreadsheet to preserve leading zeros.
+
+Export before closing or reloading. Use a fresh session for each map or event layer. The tool works with a PNG of up to 16 megapixels and grids of up to 65,536 cells. Free for personal and commercial projects. AI-assisted development.
