@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cell Overlay</title>
+<style>body{font:16px system-ui;color:#192a35;background:#f6f6ef;margin:2rem}main{max-width:900px}label,button{display:inline-block;margin:.3rem}canvas{max-width:100%;height:auto;outline:1px solid #345;cursor:crosshair}input[type=number]{width:5em}#msg{min-height:1.5em}</style>
+<main><h1>Cell Overlay</h1><p>Open a map PNG and set its tile size. Click a cell, enter a dialogue or event ID, then save the value. Export one CSV matrix per map. Empty cells are blank. Export before closing or reloading. To erase an entry, save its cell with a blank ID.</p>
+<label>Map PNG <input id="file" type="file" accept="image/png"></label><label>Cell width <input id="w" type="number" value="32" min="1"></label><label>Cell height <input id="h" type="number" value="32" min="1"></label>
+<p><canvas id="map" width="256" height="128" aria-label="Map grid. Select a cell with the coordinate fields below or by clicking."></canvas></p>
+<label>Column (from 0) <input id="col" type="number" min="0" value="0"></label><label>Row (from 0) <input id="row" type="number" min="0" value="0"></label><label>Event ID (digits) <input id="value" inputmode="numeric"></label><button id="save">Save cell</button><button id="export">Export CSV</button><p id="msg" role="status"></p></main>
+<script>
+const el=id=>document.getElementById(id);
+const canvas=el('map'), ctx=canvas.getContext('2d'), cells=new Map();
+let background=null;
+function dims(){
+ const w=Number(el('w').value), h=Number(el('h').value);
+ if(![w,h].every(n=>Number.isInteger(n)&&n>0)||canvas.width%w||canvas.height%h) throw Error('Use positive tile dimensions that divide the image exactly.');
+ const cols=canvas.width/w, rows=canvas.height/h;
+ if(cols*rows>65536) throw Error('Choose a grid of at most 65,536 cells.');
+ return {w,h,cols,rows};
+}
+function draw(){
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+ if(background)ctx.drawImage(background,0,0);
+ const {w,h,cols,rows}=dims();
+ ctx.strokeStyle='#597786';ctx.beginPath();
+ for(let i=0;i<=cols;i++){ctx.moveTo(i*w,0);ctx.lineTo(i*w,canvas.height)}
+ for(let j=0;j<=rows;j++){ctx.moveTo(0,j*h);ctx.lineTo(canvas.width,j*h)}
+ ctx.stroke();
+ for(const [key,id] of cells){
+  const [x,y]=key.split(',').map(Number);ctx.fillStyle='#173e54';ctx.fillRect(x*w,y*h,w,h);
+  ctx.fillStyle='white';ctx.fillText(id,x*w+2,y*h+h/2,Math.max(1,w-4));
+ }
+}
+function matrix(cols,rows,values){
+ return Array.from({length:rows},(_,y)=>Array.from({length:cols},(_,x)=>values.get([x,y].join(','))||'').join(',')).join('\r\n')+'\r\n';
+}
+function handle(fn){return async function(event){try{await fn(event)}catch(err){el('msg').textContent=err.message}}}
+function lock(locked){for(const id of ['file','w','h'])el(id).disabled=locked}
+el('save').onclick=handle(()=>{
+ const {cols,rows}=dims(),x=el('col').valueAsNumber,y=el('row').valueAsNumber,v=el('value').value.trim();
+ if(!Number.isInteger(x)||!Number.isInteger(y)||x<0||y<0||x>=cols||y>=rows)throw Error('Select a cell inside the map.');
+ if(!/^\d{0,12}$/.test(v))throw Error('Use up to 12 digits or clear the value to erase.');
+ const key=[x,y].join(',');
+ if(v)cells.set(key,v);else cells.delete(key);
+ lock(cells.size>0);draw();el('msg').textContent='Saved cell '+key+'.';
+});
+canvas.onclick=handle(e=>{
+ const {w,h}=dims(),r=canvas.getBoundingClientRect();
+ const x=Math.floor((e.clientX-r.left)*canvas.width/r.width/w),y=Math.floor((e.clientY-r.top)*canvas.height/r.height/h);
+ el('col').value=x;el('row').value=y;el('value').value=cells.get([x,y].join(','))||'';
+});
+el('export').onclick=handle(()=>{
+ const {cols,rows}=dims(),url=URL.createObjectURL(new Blob([matrix(cols,rows,cells)],{type:'text/csv'}));
+ const a=document.createElement('a');a.href=url;a.download='event-grid.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
+});
+el('file').onchange=handle(async()=>{
+ const file=el('file').files[0];if(!file)return;
+ const img=await createImageBitmap(file);
+ if(img.width*img.height>16777216){img.close();throw Error('Use an image of 16 megapixels or less.')}
+ if(cells.size){img.close();throw Error('Export and reload before switching maps.')}
+ if(background)background.close();background=img;canvas.width=img.width;canvas.height=img.height;draw();
+});
+el('w').onchange=el('h').onchange=handle(draw);draw();
+</script></html>
