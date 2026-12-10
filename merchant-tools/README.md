@@ -1,0 +1,7 @@
+# Tools for shop teams
+
+| When you need to… | Open this tool | What you get |
+| --- | --- | --- |
+| Review the alternative text in a product gallery | [Image Copy Review](image-copy-review/README.md) · Free | A printable worksheet from saved HTML pages, with an image reference and room for revised wording. |
+| Resolve differences between two physical stock counts | [Second Count](second-count/README.md) · Free | A reconciliation sheet for two bin-and-SKU count files. |
+| Pick orders without losing the shopper's size, colour or SKU | [Variant Picklist for WooCommerce](https://reachshujath.itch.io/variant-picklist) · $7 minimum | An offline picklist from a compatible line-item CSV. The storefront includes a free sample CSV, PDF and walkthrough to check the format. |
