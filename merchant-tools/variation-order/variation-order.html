@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Variation Order · Shop tools</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f4ed;color:#183e39;margin:0;font:16px/1.55 system-ui,sans-serif}
+main{max-width:1040px;margin:auto;padding:32px 5%}header{display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.13em;font-weight:700;border-bottom:1px solid #b0c7bb;padding-bottom:12px}
+header span{color:#436a62;letter-spacing:.05em}
+h1{font:normal clamp(38px,6vw,62px)/1.1 Georgia;margin:25px 0 10px;letter-spacing:-.035em}
+p{margin:8px 0 18px;max-width:77ch}section,#stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+label{font-weight:650}small{display:block;color:#46635d;font-size:14px;font-weight:400}
+textarea,button,select{font:inherit;padding:10px 14px;border-radius:7px;border:1px solid #98afa5;color:inherit;background:white}
+textarea{width:100%;display:block;font:16px/1.55 monospace;margin:9px 0;resize:vertical}
+button{cursor:pointer;font-weight:600}button:hover:enabled{background:#d8ebe0}button:disabled{opacity:.5;cursor:default}#run,#run:hover{background:#11584b;border-color:#11584b;color:white}
+:focus-visible{outline:3px solid #c4711e;outline-offset:2px}
+nav{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:10px 0 15px}
+#stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#stats div{background:#e0eae3;border-radius:7px;padding:10px 14px;font-size:14px}
+#stats strong{display:block;font:32px Georgia}
+#stats .warn{background:#fde9cf;color:#7e3a0d}
+#notice,#hidden{overflow-wrap:anywhere;font-weight:600}
+table{width:100%;table-layout:fixed;background:#fff;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px;vertical-align:top;border-bottom:1px solid #d8dfd9;overflow-wrap:anywhere}
+th{background:#17443d;color:white}td:nth-child(2){font-weight:650}td:last-child{color:#883e0a}
+details{cursor:pointer}footer{border-top:1px solid #b0c7bb;margin-top:24px;padding-top:14px;font-size:14px;color:#46635d}
+@media(max-width:640px){section{grid-template-columns:1fr;gap:6px}#stats{grid-template-columns:1fr 1fr}main{padding:20px 4%}th,td{padding:7px;font-size:14px}header{font-size:10px}}
+</style>
+<main><header>SHOP TOOLS &nbsp; / &nbsp; 01 <span>OFFLINE · V1.0</span></header>
+<h1>Variation Order</h1>
+<p>See which WooCommerce variation wins when several match. Enter one product in admin order. Use <b>*</b> for Any and separate fields with <b>|</b>.</p>
+<section>
+<label>1 &nbsp; Attributes <small>One name per line followed by its options</small><textarea spellcheck="false" id="options" rows="4">Colour|Navy|Black
+Size|S|M|L</textarea></label>
+<label>2 &nbsp; Variations <small>ID then one value per attribute, in the same order</small><textarea spellcheck="false" id="rules" rows="4">101|Navy|*
+102|Navy|M
+103|Black|S
+104|*|L</textarea></label>
+</section>
+<nav><button id="run">Check combinations</button><button id="demo">Load example</button></nav>
+<div id="notice" role="status"></div>
+<div id="report" hidden>
+<div id="stats"></div>
+<p id="hidden"></p>
+<nav><label for="filter">Show</label><select id="filter"><option>All combinations</option><option>Overlaps</option><option>Gaps</option><option>Single matches</option></select>
+<button id="back">Previous</button><span id="page" aria-live="polite"></span><button id="next">Next</button></nav>
+<table><thead><tr><th id="attrs">Options</th><th>First ID</th><th>Also matched</th></tr></thead><tbody id="body"></tbody></table>
+</div>
+<footer><p><b>Try the example.</b> Move 102 above 101 and check again. Navy / M now reaches 102. Both rules still match. Black / M has no rule.</p>
+<p><b>Check before changing your store.</b> Enter all options and eligible variations. This model uses exact case after trimming spaces and picks the first match. Overlaps and gaps can be intentional. Stock, visibility, custom extensions and storefront behaviour are outside the model.</p>
+Up to 8 attributes, 250 variations and 2,500 combinations. No network requests or store edits. Independent, AI-assisted tool.</footer></main>
+<script>
+function analyse(options, rules) {
+  function rows(text) {
+    if (!text.trim() || text.length>50000) throw Error('Enter between 1 and 50,000 characters in each box.')
+    return text.trim().split(/\r?\n/).map(line=>{
+      const parts=line.split('|').map(v=>v.trim())
+      if(parts.some(v=>v.length>80)) throw Error('Keep each name, ID or value within 80 characters.')
+      if(parts.length<2 || parts.some(v=>!v)) throw Error('Use | between values. Fill all fields.')
+      return parts
+    })
+  }
+  function unique(xs){if(new Set(xs).size!==xs.length) throw Error('Remove duplicate names, options or IDs.')}
+  const axes=rows(options), list=rows(rules)
+  if (axes.length>8 || list.length>250) throw Error('Up to 8 attributes and 250 variations.')
+  unique(axes.map(a=>a[0]))
+  unique(list.map(r=>r[0]))
+  let count=1
+  for(const [name,...values] of axes) {
+    unique(values)
+    if(values.includes('*'))throw Error('Use * only in the variation rules.')
+    count*=values.length
+    if(count>2500) throw Error('Limit the grid to 2,500 combinations.')
+  }
+  for(const [id,...pattern] of list) {
+    if(pattern.length!==axes.length || pattern.some((v,i)=>v!=='*' && !axes[i].slice(1).includes(v)))
+      throw Error('Check attribute count and values in '+id)
+  }
+  const grid=axes.reduce((g,a)=>g.flatMap(previous=>a.slice(1).map(v=>previous.concat(v))),[[]])
+  const won=new Set(), conflicts=[], gaps=[], results=[]
+  for(const pair of grid){
+    const ids=list.filter(r=>pair.every((v,i)=>r[i+1]==='*'||r[i+1]===v)).map(r=>r[0])
+    results.push({pair,ids})
+    if(ids.length) won.add(ids[0])
+    else gaps.push(pair)
+    if(ids.length>1) conflicts.push({pair,first:ids[0],later:ids.slice(1)})
+  }
+  return {results,axes:axes.map(a=>a[0]),count,conflicts,gaps,hidden:list.map(r=>r[0]).filter(id=>!won.has(id))}
+}
+</script>
+<script>
+const el=id=>document.getElementById(id)
+let data, offset=0
+const size=20
+function cell(row,value){
+  const item=row.insertCell()
+  item.textContent=value
+  return item
+}
+function render(){
+  const mode=el('filter').selectedIndex
+  const list=data.results.filter(({ids})=>[true,ids.length>1,!ids.length,ids.length===1][mode])
+  const last=Math.min(offset+size,list.length)
+  el('page').textContent=list.length?(offset+1)+'–'+last+' of '+list.length:'No results'
+  el('back').disabled=!offset
+  el('next').disabled=last===list.length
+  el('body').replaceChildren()
+  for(const {pair,ids} of list.slice(offset,last)){
+    const row=el('body').insertRow()
+    cell(row,pair.join(' / '))
+    cell(row,ids.length?ids[0]:'No match')
+    const extra=cell(row,ids.length>1?ids.slice(1,5).join(', '):'—')
+    if(ids.length>5){
+      const info=document.createElement('details'), summary=document.createElement('summary')
+      summary.textContent=(ids.length-5)+' more'
+      info.append(summary,ids.slice(5).join(', '))
+      extra.append(info)
+    }
+  }
+}
+function clearReport(message){
+  el('report').hidden=true
+  el('notice').textContent=message
+  data=null
+}
+function run(){
+  try{data=analyse(el('options').value,el('rules').value)}
+  catch(e){clearReport(e.message);return}
+  el('stats').replaceChildren()
+  const counts=[data.count,data.conflicts.length,data.gaps.length,data.hidden.length]
+  ;['Combinations','Overlaps','Gaps','Never first'].forEach((label,i)=>{
+    const card=document.createElement('div'), n=document.createElement('strong')
+    if(i && counts[i])card.className='warn'
+    n.textContent=counts[i]
+    card.append(n,label)
+    el('stats').append(card)
+  })
+  el('notice').textContent=''
+  el('hidden').textContent=data.hidden.length?'IDs that never win — '+data.hidden.join(', '):'Every ID wins at least once.'
+  el('attrs').textContent=data.axes.join(' / ')
+  el('report').hidden=false
+  el('filter').selectedIndex=0
+  offset=0
+  render()
+}
+el('run').onclick=run
+el('filter').onchange=()=>{offset=0;render()}
+el('back').onclick=()=>{offset-=size;render()}
+el('next').onclick=()=>{offset+=size;render()}
+for(const id of ['options','rules'])el(id).oninput=()=>clearReport('Inputs changed. Check again.')
+el('demo').onclick=()=>{
+  if(['options','rules'].some(id=>el(id).value!==el(id).defaultValue)&&!confirm('Replace both inputs with the example?'))return
+  for(const id of ['options','rules'])el(id).value=el(id).defaultValue
+  run()
+}
+run()
+</script></html>
