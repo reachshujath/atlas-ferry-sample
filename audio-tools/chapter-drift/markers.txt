@@ -1,0 +1,3 @@
+0	0	Opening
+120.8	130	Interview
+3600	3600	Credits
