@@ -8,3 +8,4 @@
 | Check shipping classes after a catalogue edit | [Shipping Class Changes](shipping-class-changes/README.md) · Free | Compare two exports by product ID and print the rows that need review. |
 | Verify a Shopify redirect import | [Redirect Receipt](redirect-receipt/README.md) · Free | Check a fresh export against the original export and imported rows. Print discrepancies, including changes outside the batch. |
 | Check when a WooCommerce sale will end on CSV reimport | [Sale Window](sale-window/README.md) · Free | Compare date-only rows with the intended last day and flag possible next-day workarounds. |
+| Check which WooCommerce variation matches first | [Variation Order](variation-order/README.md) · Free | Try a different order offline and find overlapping Any rules, unreachable variations and missing combinations. |
