@@ -6,3 +6,4 @@
 | Resolve differences between two physical stock counts | [Second Count](second-count/README.md) · Free | A reconciliation sheet for two bin-and-SKU count files. |
 | Pick orders without losing the shopper's size, colour or SKU | [Variant Picklist for WooCommerce](https://reachshujath.itch.io/variant-picklist) · $7 minimum | An offline picklist from a compatible line-item CSV. The storefront includes a free sample CSV, PDF and walkthrough to check the format. |
 | Check shipping classes after a catalogue edit | [Shipping Class Changes](shipping-class-changes/README.md) · Free | Compare two exports by product ID and print the rows that need review. |
+| Verify a Shopify redirect import | [Redirect Receipt](redirect-receipt/README.md) · Free | Check a fresh export against the original export and imported rows. Print discrepancies, including changes outside the batch. |
