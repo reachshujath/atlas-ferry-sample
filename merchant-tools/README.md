@@ -9,3 +9,4 @@
 | Verify a Shopify redirect import | [Redirect Receipt](redirect-receipt/README.md) · Free | Check a fresh export against the original export and imported rows. Print discrepancies, including changes outside the batch. |
 | Check when a WooCommerce sale will end on CSV reimport | [Sale Window](sale-window/README.md) · Free | Compare date-only rows with the intended last day and flag possible next-day workarounds. |
 | Check which WooCommerce variation matches first | [Variation Order](variation-order/README.md) · Free | Try a different order offline and find overlapping Any rules, unreachable variations and missing combinations. |
+| Check upsells and cross-sells after moving a WooCommerce shop | [Catalogue Links](catalogue-links/README.md) · Free | Resolve each export’s product IDs to SKUs and spot changed or uncertain recommendation targets. |
