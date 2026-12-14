@@ -13,3 +13,4 @@
 | Test shelf barcode scans against expected SKUs | [Scan Pair](scan-pair/README.md) · Free | Check sample scans for leading zero differences, ambiguous matches and unexpected products. |
 | Check a free shipping promise after a WooCommerce discount | [Shipping Threshold](shipping-threshold/README.md) · Free | Compare the banner and checkout with your zone rule and print boundary tests. |
 | Review a WooCommerce download update | [Download Continuity](download-continuity/README.md) · Free | Compare download IDs across two product exports and flag changed file addresses without displaying private URLs. |
+| Check prepaid and cash-on-delivery promises by Indian PIN code | [PIN Promise](pin-promise/README.md) · Free | Compare shop and courier CSVs offline, separating explicit refusals from missing evidence. |
