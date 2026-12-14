@@ -12,3 +12,4 @@
 | Check upsells and cross-sells after moving a WooCommerce shop | [Catalogue Links](catalogue-links/README.md) · Free | Resolve each export’s product IDs to SKUs and spot changed or uncertain recommendation targets. |
 | Test shelf barcode scans against expected SKUs | [Scan Pair](scan-pair/README.md) · Free | Check sample scans for leading zero differences, ambiguous matches and unexpected products. |
 | Check a free shipping promise after a WooCommerce discount | [Shipping Threshold](shipping-threshold/README.md) · Free | Compare the banner and checkout with your zone rule and print boundary tests. |
+| Review a WooCommerce download update | [Download Continuity](download-continuity/README.md) · Free | Compare download IDs across two product exports and flag changed file addresses without displaying private URLs. |
