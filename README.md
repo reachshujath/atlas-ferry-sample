@@ -131,3 +131,7 @@ Use one tileset, a finite map and uncompressed JSON array layer data. Flipped or
 Click a cell or enter its zero-based column and row. Enter a dialogue or event ID of up to 12 digits and choose **Save cell**. To erase, save a blank value. Map and tile dimensions lock while entries exist. **Export CSV** saves one row per map row with empty cells intact. IDs such as 007 retain their digits in the CSV file. Import columns as text in a spreadsheet to preserve leading zeros.
 
 Export before closing or reloading. Use a fresh session for each map or event layer. The tool works with a PNG of up to 16 megapixels and grids of up to 65,536 cells. Free for personal and commercial projects. AI-assisted development.
+
+## Keep animation loops in time
+
+[Tile Tempo](tile-tempo/README.md) reads an external JSON tileset and plans whole-tick frame durations for a fixed-step game. Try the lamp in the two-tile example at 60 Hz. The report shows which frames would be skipped and how to repeat a sequence of loops without accumulating timing error. Free, offline and AI-assisted.
