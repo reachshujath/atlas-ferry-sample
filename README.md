@@ -139,3 +139,7 @@ Export before closing or reloading. Use a fresh session for each map or event la
 ## Check translated button labels
 
 [Label Fit](label-fit/README.md) compares single-line labels with pixel budgets using a Unicode BMFont text descriptor. Check kerning, left and right overhang and cursor advances before testing in your game. Free, offline and AI-assisted.
+
+## Check an infinite map before cropping
+
+[Crop Check](crop-check/README.md) finds painted tile cells outside a proposed rectangle in a Tiled JSON map. Inspect example coordinates and see how far each edge must move to keep the tiles. Object and image layers need separate review. Free, offline and AI-assisted.
