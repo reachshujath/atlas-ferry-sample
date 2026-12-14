@@ -135,3 +135,7 @@ Export before closing or reloading. Use a fresh session for each map or event la
 ## Keep animation loops in time
 
 [Tile Tempo](tile-tempo/README.md) reads an external JSON tileset and plans whole-tick frame durations for a fixed-step game. Try the lamp in the two-tile example at 60 Hz. The report shows which frames would be skipped and how to repeat a sequence of loops without accumulating timing error. Free, offline and AI-assisted.
+
+## Check translated button labels
+
+[Label Fit](label-fit/README.md) compares single-line labels with pixel budgets using a Unicode BMFont text descriptor. Check kerning, left and right overhang and cursor advances before testing in your game. Free, offline and AI-assisted.
