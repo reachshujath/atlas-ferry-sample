@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shipping Threshold · Free shipping rule check</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f5ef;color:#173432;font:1rem/1.5 system-ui,sans-serif}
+main{max-width:59rem;margin:auto;padding:clamp(12px,3vw,32px)}
+header,nav,.pair{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem;justify-content:space-between}
+header{border-bottom:2px solid;padding-bottom:.8rem}
+small,legend{font-size:.8rem;font-weight:750;letter-spacing:.08em;text-transform:uppercase}
+h1,h2,p{margin:.4em 0}h1{font:700 clamp(2rem,6vw,3.6rem)/1.05 Georgia,serif;letter-spacing:-.04em;margin-top:.5em}
+h2{font-size:1.2rem;line-height:1.25}p{max-width:74ch}
+nav{justify-content:flex-start;margin:1rem 0}
+button,input,select{font:inherit;color:inherit;background:white;border:1px solid #66847d;border-radius:6px;padding:.55rem .65rem;max-width:100%}
+button{cursor:pointer;font-weight:650}button:hover{background:#eef8ed}
+button.primary{background:#105d54;color:white}button:disabled,input:disabled,select:disabled{background:#eceee9;color:#66706e;cursor:default}
+:focus-visible{outline:3px solid #b45111;outline-offset:3px}
+fieldset,section{min-width:0;background:white;padding:1rem;border:1px solid #ccd4cc;border-radius:12px;margin:1rem 0}
+legend{padding:.1rem .5rem;background:#173432;color:white;border-radius:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.8rem}
+label{display:block;font-weight:600;min-width:0;font-size:.94rem}
+select,input{display:block;width:100%;margin-top:.35rem;font-weight:400;min-height:44px}
+#out{border-left:6px solid #107166;background:#e1f3e9;white-space:pre-line;font-weight:550}
+#out.warn{background:#fff0db;border-color:#af561c}
+#mode{background:#ffe4ac;border-radius:4px;padding:3px 8px}
+table{border-collapse:collapse;width:100%;font-size:.93rem;font-variant-numeric:tabular-nums;margin-top:.8rem}
+th,td{border-bottom:1px solid #cdd6cf;text-align:left;padding:.48rem .25rem;overflow-wrap:anywhere}
+th{font-size:.8rem}tr:last-child td{border-bottom:0}
+footer{font-size:.9rem;color:#425852}
+[hidden]{display:none!important}
+@media(max-width:510px){.grid{display:block}label+label{margin-top:.7rem}section,fieldset{padding:.8rem}table{font-size:.82rem;table-layout:fixed}th,td{padding:.45rem .12rem}th{font-size:.74rem}}
+@media print{body{background:white;color:black;font-size:10pt}main{padding:0}nav,button,.screen,fieldset{display:none}h1{font-size:22pt}section{break-inside:avoid;margin:.6rem 0;padding:.6rem}th,td{padding:.3rem}#out{border:1px solid}}
+</style>
+</head>
+<body>
+<main>
+<header><small>Shop checks &nbsp; / &nbsp; WooCommerce</small><strong id="mode">Example cart</strong></header>
+<h1>Shipping Threshold</h1>
+<p class="screen">Does your banner promise free shipping when checkout still charges for it? Compare one free shipping method in the matching zone with the cart and checkout you observed.</p>
+<noscript>Enable JavaScript to calculate results. The example fields alone do not run the check.</noscript>
+<nav aria-label="Worksheet controls">
+<button type="button" class="primary" id="blank">Start a blank check</button>
+<button type="button" id="demo">Load example</button>
+<button type="button" id="print" disabled>Print worksheet</button>
+</nav>
+<div id="cart">
+<fieldset><legend>01 · Shipping method</legend>
+<div class="grid">
+<label>Requirement<select id="rule"><option value="minimum">Minimum only</option><option value="coupon">Free shipping coupon only</option><option value="either">Minimum OR coupon</option><option value="both">Minimum AND coupon</option><option value="always">No requirement</option></select></label>
+<label>Minimum amount<input id="limit" value="100.00" inputmode="decimal" autocomplete="off"></label>
+<label>Test the minimum<select id="basis"><option value="after">After discounts</option><option value="before">Before discounts</option></select></label>
+</div></fieldset>
+<fieldset><legend>02 · Test cart</legend>
+<div class="grid">
+<label>Subtotal before discounts<input id="pre" value="105.00" inputmode="decimal" autocomplete="off"></label>
+<label>Subtotal after discounts<input id="post" value="94.50" inputmode="decimal" autocomplete="off"></label>
+<label>Free shipping coupon applied?<select id="coupon"><option value="unknown">Not checked</option><option value="no" selected>No</option><option value="yes">Yes</option></select></label>
+</div>
+<p>Use merchandise subtotals with the same tax basis. Exclude fees and shipping. Use a decimal point and up to two decimals. Count only a valid applied coupon that grants free shipping.</p>
+</fieldset>
+<fieldset><legend>03 · Observations</legend>
+<div class="grid">
+<label>Banner says eligible?<select id="banner"><option value="unknown">Not checked</option><option value="yes" selected>Yes</option><option value="no">No</option></select></label>
+<label>Free option offered at checkout?<select id="checkout"><option value="unknown">Not checked</option><option value="yes">Yes</option><option value="no" selected>No</option></select></label>
+</div>
+<p>Leave a missing banner or untested checkout as “Not checked”.</p>
+</fieldset>
+</div>
+<section id="out" role="status" aria-live="polite"></section>
+<section id="sheet" hidden>
+<h2>Test the rule</h2><p id="caption"></p>
+<table><thead><tr><th scope="col">Basis amount</th><th scope="col">Free coupon</th><th scope="col">Expected</th><th scope="col">Banner</th><th scope="col">Checkout</th></tr></thead>
+<tbody id="matrix"></tbody></table>
+<p>Record yes, no or unknown in the last two columns. Use a test cart in the same zone. No purchase is needed.</p>
+</section>
+<footer>One zone and one method. The model assumes a two-decimal currency and uses your inputs. Check taxes, extensions, split packages and other methods separately. Works offline. Nothing is stored by this worksheet. Version 1.0 · AI-assisted.</footer>
+</main>
+<script>
+function cents(value){
+ if(!/^[0-9]{1,10}(?:\.[0-9]{1,2})?$/.test(value))throw Error("Enter nonnegative amounts with up to two decimals.");
+ const [whole,part=""]=value.split(".");
+ return Number(whole)*100+Number(part.padEnd(2,"0"));
+}
+function outcome(mode,met,coupon){
+ return {always:true,minimum:met,coupon:coupon,either:met||coupon,both:met&&coupon}[mode];
+}
+function compare(value,expected){
+ return value==="unknown"?"Not checked":(value==="yes")===expected?"Matches":"Mismatch";
+}
+function money(n){return Math.floor(n/100)+"."+String(n%100).padStart(2,"0")}
+function usesMin(rule){return ["both","either","minimum"].includes(rule)}
+function usesCoupon(rule){return ["both","either","coupon"].includes(rule)}
+function assess(x){
+ const amount=usesMin(x.rule),needs=usesCoupon(x.rule);
+ const pre=amount?cents(x.pre):0,post=amount?cents(x.post):0,limit=amount?cents(x.limit):0;
+ if(post>pre)throw Error("After-discount amount exceeds the original amount.");
+ const n=x.basis==="before"?pre:post;
+ const test=(v,c)=>outcome(x.rule,v>=limit,c);
+ const coupon=x.coupon==="yes";
+ const uncertain=needs&&x.coupon==="unknown";
+ const predict=v=>uncertain&&test(v,true)!==test(v,false)?null:test(v,coupon);
+ const expected=predict(n);
+ const verdict=v=>expected===null?"Rule unresolved":compare(v,expected);
+ return {expected,banner:verdict(x.banner),checkout:verdict(x.checkout),
+         gap:amount?Math.max(limit-n,0):null,
+         flips:predict(pre)!==null&&predict(post)!==null&&predict(pre)!==predict(post),
+         needsCoupon:!expected&&["both","coupon"].includes(x.rule)&&x.coupon==="no"};
+}
+function cases(x){
+ const limit=usesMin(x.rule)?cents(x.limit):0;
+ const values=usesMin(x.rule)?[limit-1,limit,limit+1].filter(n=>n>=0):[null];
+ const coupons=usesCoupon(x.rule)?[false,true]:[null];
+ return values.flatMap(v=>coupons.map(c=>[v===null?"—":money(v),c===null?"—":c?"Yes":"No",outcome(x.rule,v>=limit,!!c)?"Yes":"No","______","______"]));
+}
+const el=id=>document.getElementById(id);
+const example={rule:"minimum",basis:"after",limit:"100.00",pre:"105.00",post:"94.50",coupon:"no",banner:"yes",checkout:"no"};
+const blank={rule:"minimum",basis:"after",limit:"",pre:"",post:"",coupon:"unknown",banner:"unknown",checkout:"unknown"};
+function draw(){
+ const x=Object.fromEntries(Object.keys(example).map(id=>[id,el(id).value]));
+ const min=usesMin(x.rule),coupon=usesCoupon(x.rule);
+ for(const id of ["limit","basis","pre","post"])el(id).disabled=!min;
+ el("coupon").disabled=!coupon;
+ const out=el("out");
+ el("matrix").textContent="";
+ el("sheet").hidden=true;
+ el("print").disabled=true;
+ out.className="warn";
+ try{
+  const r=assess(x);
+  const name=el("rule").selectedOptions[0].textContent;
+  const describe=v=>({unknown:"Not checked",yes:"Yes",no:"No"})[v];
+  const lines=[name+(min?" · Minimum "+money(cents(x.limit))+" "+x.basis+" discounts":""),
+    min?"Before "+money(cents(x.pre))+" · After "+money(cents(x.post)):"",
+    coupon?"Valid free shipping coupon · "+describe(x.coupon):"",
+    r.expected===null?"Check whether a valid free shipping coupon was applied.":"Rule prediction · "+(r.expected?"Eligible":"Ineligible"),
+    "Banner · "+describe(x.banner)+" · "+r.banner,"Checkout · "+describe(x.checkout)+" · "+r.checkout,
+    r.gap===null?"":"Gap to minimum · "+money(r.gap)+" on the selected basis",
+    r.needsCoupon?"A valid free shipping coupon is required.":"",
+    r.flips?"Changing the discount basis reverses this prediction.":"",
+    r.banner==="Mismatch"&&r.checkout==="Matches"?"Review the banner logic before changing shipping settings.":"",
+    r.checkout==="Mismatch"?"Recheck the destination zone, coupon validity and other shipping rules.":""];
+  out.textContent=lines.filter(Boolean).join("\n");
+  out.className=r.banner==="Mismatch"||r.checkout==="Mismatch"||r.expected===null?"warn":"";
+  el("caption").textContent=min?"Try these subtotals "+x.basis+" discounts. The gap is measured on this basis. Discounts may change when products are added.":"The subtotal does not affect this rule.";
+  for(const row of cases(x)){
+   const tr=document.createElement("tr");
+   for(const cell of row){const td=document.createElement("td");td.textContent=cell;tr.appendChild(td)}
+   el("matrix").appendChild(tr);
+  }
+  el("sheet").hidden=false;
+  el("print").disabled=false;
+ }catch(e){out.textContent=e.message}
+}
+function loadCart(values){
+ for(const [id,v] of Object.entries(values))el(id).value=v;
+ el("mode").textContent=values===example?"Example cart":"Your check";
+ draw();
+}
+el("blank").onclick=()=>{loadCart(blank);el("rule").focus()};
+el("demo").onclick=()=>loadCart(example);
+el("print").onclick=()=>window.print();
+el("cart").addEventListener("input",()=>{if(el("mode").textContent==="Example cart")el("mode").textContent="Edited example";draw()});
+loadCart(example);
+</script>
+</body>
+</html>
