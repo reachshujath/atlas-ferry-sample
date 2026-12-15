@@ -4,6 +4,7 @@
 | --- | --- | --- |
 | Review the alternative text in a product gallery | [Image Copy Review](image-copy-review/README.md) · Free | A printable worksheet from saved HTML pages, with an image reference and room for revised wording. |
 | Resolve differences between two physical stock counts | [Second Count](second-count/README.md) · Free | A reconciliation sheet for two bin-and-SKU count files. |
+| Find repeated or incomplete product options in a feed | [Feed Families](feed-families/README.md) · Free | Check groups in a prepared CSV or TSV, including custom options like memory. |
 | Pick orders without losing the shopper's size, colour or SKU | [Variant Picklist for WooCommerce](https://reachshujath.itch.io/variant-picklist) · $7 minimum | An offline picklist from a compatible line-item CSV. The storefront includes a free sample CSV, PDF and walkthrough to check the format. |
 | Check shipping classes after a catalogue edit | [Shipping Class Changes](shipping-class-changes/README.md) · Free | Compare two exports by product ID and print the rows that need review. |
 | Verify a Shopify redirect import | [Redirect Receipt](redirect-receipt/README.md) · Free | Check a fresh export against the original export and imported rows. Print discrepancies, including changes outside the batch. |
