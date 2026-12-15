@@ -143,3 +143,7 @@ Export before closing or reloading. Use a fresh session for each map or event la
 ## Check an infinite map before cropping
 
 [Crop Check](crop-check/README.md) finds painted tile cells outside a proposed rectangle in a Tiled JSON map. Inspect example coordinates and see how far each edge must move to keep the tiles. Object and image layers need separate review. Free, offline and AI-assisted.
+
+## Reconcile animation frames across computers
+
+[Frame Reunion](frame-reunion/README.md) compares small inventories before you transfer rendered images. Find matching copies, conflicting versions and gaps across machines. It keeps unresolved frames out of the rerender list. Free, offline and AI-assisted.
