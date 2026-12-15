@@ -21,3 +21,4 @@
 | Diagnose mixed-cart Flat Rate shipping in WooCommerce | [Mixed Cart](mixed-cart/README.md) · Free | Compare summed and highest-class charges, then record checkout observations for every pair. |
 | Review blank product fields before a Shopify overwrite | [Blank Impact](blank-impact/README.md) · Free | Compare two product CSVs and separate possible clears, omitted columns and missing evidence. |
 | Explain a limited free-item coupon | [Coupon Range](coupon-range/README.md) · Free | Check whether a discount fits the eligible units and see when multiple allocations give the same total. |
+| Check where returned goods were credited | [Return Echo](return-echo/README.md) · Free | Compare approved restocks with actual credits and separate location errors, net discrepancies and incomplete evidence. |
