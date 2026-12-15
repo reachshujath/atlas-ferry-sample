@@ -1,0 +1,5 @@
+Handle,Title,Vendor,Body (HTML),Type,Tags,Option1 Name,Option1 Value
+tea-set,Tea Set,North,"Two cups,
+one pot",Kitchen,"gift, tea",Colour,Red
+tea-set,,,,,,,Blue
+linen,Table Linen,South,Handmade,Home,linen,Title,Default Title
