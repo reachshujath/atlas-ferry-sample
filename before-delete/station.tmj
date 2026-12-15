@@ -1,0 +1,139 @@
+{
+  "type": "map",
+  "version": "1.10",
+  "orientation": "orthogonal",
+  "renderorder": "right-down",
+  "width": 20,
+  "height": 10,
+  "tilewidth": 16,
+  "tileheight": 16,
+  "infinite": false,
+  "nextobjectid": 11,
+  "nextlayerid": 4,
+  "tilesets": [],
+  "properties": [
+    {
+      "name": "start",
+      "type": "object",
+      "value": 7
+    }
+  ],
+  "layers": [
+    {
+      "id": 1,
+      "type": "group",
+      "name": "Station",
+      "visible": true,
+      "opacity": 1,
+      "x": 0,
+      "y": 0,
+      "layers": [
+        {
+          "id": 2,
+          "type": "objectgroup",
+          "name": "Gates",
+          "opacity": 1,
+          "visible": true,
+          "x": 0,
+          "y": 0,
+          "objects": [
+            {
+              "id": 7,
+              "name": "East gate",
+              "x": 112,
+              "y": 48,
+              "width": 16,
+              "height": 16,
+              "rotation": 0,
+              "visible": true,
+              "properties": [
+                {
+                  "name": "return",
+                  "type": "object",
+                  "value": 8
+                }
+              ]
+            },
+            {
+              "id": 8,
+              "name": "West gate",
+              "x": 128,
+              "y": 48,
+              "width": 16,
+              "height": 16,
+              "rotation": 0,
+              "visible": true,
+              "properties": [
+                {
+                  "name": "destination",
+                  "type": "object",
+                  "value": 7
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "objectgroup",
+      "name": "Controls",
+      "x": 0,
+      "y": 0,
+      "visible": false,
+      "opacity": 1,
+      "objects": [
+        {
+          "id": 9,
+          "name": "Switch",
+          "x": 144,
+          "y": 48,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "opens",
+              "type": "object",
+              "value": 7
+            },
+            {
+              "name": "fallback",
+              "type": "object",
+              "value": 99
+            },
+            {
+              "name": "override",
+              "type": "object",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "id": 10,
+          "name": "Bell",
+          "x": 160,
+          "y": 48,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "object",
+              "value": 9
+            },
+            {
+              "name": "coins",
+              "type": "int",
+              "value": 7
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

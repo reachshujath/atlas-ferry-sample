@@ -147,3 +147,7 @@ Export before closing or reloading. Use a fresh session for each map or event la
 ## Reconcile animation frames across computers
 
 [Frame Reunion](frame-reunion/README.md) compares small inventories before you transfer rendered images. Find matching copies, conflicting versions and gaps across machines. It keeps unresolved frames out of the rerender list. Free, offline and AI-assisted.
+
+## Preview broken links before removing map objects
+
+[Before Delete](before-delete/README.md) checks a group of Tiled object IDs together. Find properties that would lose a target, separate old problems and see which other objects to playtest. Free, offline and AI-assisted.
