@@ -20,3 +20,4 @@
 | Plan several offers from the same stock | [Shared Shelf](shared-shelf/README.md) · Free | Allocate whole packs against targets, protect held units and check component shortages. |
 | Diagnose mixed-cart Flat Rate shipping in WooCommerce | [Mixed Cart](mixed-cart/README.md) · Free | Compare summed and highest-class charges, then record checkout observations for every pair. |
 | Review blank product fields before a Shopify overwrite | [Blank Impact](blank-impact/README.md) · Free | Compare two product CSVs and separate possible clears, omitted columns and missing evidence. |
+| Explain a limited free-item coupon | [Coupon Range](coupon-range/README.md) · Free | Check whether a discount fits the eligible units and see when multiple allocations give the same total. |
