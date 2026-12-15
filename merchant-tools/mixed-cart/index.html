@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Mixed Cart • Flat rate checkout worksheet</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:2rem 5%;max-width:1040px;background:#f7f6ef;color:#142e33;font:16px/1.5 system-ui,sans-serif}
+header,section{border-top:2px solid #164853;margin:1rem 0;padding-top:1rem}
+small,strong{color:#136354}h1{font: bold clamp(2.2rem,6vw,3.6rem)/1 Georgia;margin:.5rem 0}
+h2{margin:0;font-size:1.25rem}p{max-width:75ch;margin:.6rem 0 1rem}
+label{font-weight:650;display:block}input,textarea,button{font:inherit;border:1px solid #698486;border-radius:.35rem;padding:.5rem;background:white;color:inherit;max-width:100%}
+textarea{width:100%;display:block}button{background:#14594f;color:white;padding:.65rem 1rem;cursor:pointer}
+button+button{background:transparent;color:#14594f}button:disabled{opacity:.55;cursor:default}button:hover{box-shadow:0 0 0 2px #14594f}
+.grid{display:grid;grid-template-columns:1fr 2fr;gap:1rem}.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;background:white}
+td,th{text-align:right;padding:.55rem;border-bottom:1px solid #c5d6d3}th{background:#e1eee9}
+th:first-child,td:first-child,td:last-child{text-align:left}td:first-child{overflow-wrap:anywhere}
+td input{width:7em;text-align:right}#summary{background:#ffe7b4;padding:1rem}#summary:empty{display:none}
+[data-state="warn"],[role=alert]{color:#91290c;font-weight:bold}footer{font-size:.87rem}
+@media(max-width:640px){body{padding:1rem}.grid{display:block}label{margin:.5rem auto}}
+@media print{body{padding:0;background:white;font-size:10pt}.controls,header p,footer{display:none}.scroll{overflow:visible}
+td,th{padding:4pt}tr{break-inside:avoid}td input{width:7em;border:0;padding:0;border-bottom:1px solid grey}}
+</style>
+<header><small>SHOP WORKSHEET &nbsp; / &nbsp; 1.0 &nbsp; • &nbsp; OFFLINE</small>
+<h1>Mixed Cart</h1>
+<h2>Is checkout adding shipping classes or taking the highest one?</h2>
+<p>Test one WooCommerce core Flat Rate method in one zone. Use a single shipping package, fixed amounts and pre-tax totals. Exclude formulas, discounts, virtual items and extension rules.</p></header>
+<div class="controls">
+<div class="grid">
+<div><label for="base">Base cost</label><input id="base" inputmode="decimal" value="2.00" maxlength="12">
+<p>Use one currency with two decimals. Enter 0 for a zero base. A blank can mean no rate and is out of scope.</p></div>
+<div><label for="rates">One class per line · name = fixed cost</label>
+<textarea rows="4" id="rates" maxlength="800" spellcheck="false">Books = 3
+Posters = 5
+No class = 1</textarea>
+<p>Use 2–10 unique names. Include “No class” only for unassigned items with an explicit rate. Use a dot for decimals.</p></div>
+</div>
+<button id="build">Build test carts</button> <button id="paper" type="button">Print worksheet</button>
+<p>Editing the setup clears the observations. Print first to keep a copy. Nothing is uploaded or saved by the tool.</p></div>
+<div role="alert" id="error"></div>
+<section id="output" hidden>
+<h2 id="caption"></h2>
+<p id="summary"></p>
+<p>Put one physical item from each named class in the basket. Keep the address and method fixed. Enter the shipping amount before tax, including the base, without placing an order. Multiple items in one class still count once.</p>
+<div class="scroll"><table><thead><tr><th>Test basket</th><th>Per class</th><th>Per order</th><th>Gap</th><th>Observed</th><th>Matches</th></tr></thead>
+<tbody id="rows"></tbody></table></div>
+<p id="status" role="status"></p>
+<p>Both modes include the base once. Per class adds the distinct class costs. Per order adds only the largest. A match is a clue, not proof. For “Neither”, recheck tax, package splits, address, product assignments and extra rules.</p>
+</section>
+<footer>Mixed Cart 1.0 · Independent, AI-assisted worksheet · Sample values only · No store connection</footer>
+<script>
+'use strict';
+function cents(s){
+  const m=/^([0-9]{1,7})(?:\.([0-9]{1,2}))?$/.exec(s.trim());
+  if(!m)throw Error('Use amounts from 0 to 9999999.99 without symbols or formulas.');
+  return Number(m[1])*100+Number((m[2]||'').padEnd(2,'0'));
+}
+function money(n){return Math.floor(n/100)+'.'+String(n%100).padStart(2,'0')}
+function plan(base,source){
+  const b=cents(base), seen=new Set();
+  const list=source.split(/\r?\n/).filter(x=>x.trim()).map((line,i)=>{
+    const parts=line.split('='),name=parts[0].trim(),key=name.normalize('NFC').toLowerCase();
+    if(parts.length!==2||!name||name.length>32||/[+\x00-\x1f]/.test(name)||seen.has(key))
+      throw Error('Check entry '+(i+1)+'. Use a unique name up to 32 characters without + or =.');
+    seen.add(key);
+    return {name,cost:cents(parts[1])};
+  });
+  if(list.length<2||list.length>10)throw Error('Provide 2 to 10 shipping classes.');
+  const groups=list.map(x=>[x]);
+  for(let i=0;i<list.length;i++)for(let j=i+1;j<list.length;j++)groups.push([list[i],list[j]]);
+  if(list.length>2)groups.push(list);
+  const rows=groups.map(g=>{
+    const costs=g.map(x=>x.cost),sum=b+costs.reduce((a,v)=>a+v,0),high=b+Math.max(...costs);
+    return {name:g.map(x=>x.name).join(' + '),sum,high,gap:sum-high};
+  });
+  const best=rows.slice(list.length,list.length+list.length*(list.length-1)/2)
+    .reduce((a,x)=>x.gap>a.gap?x:a);
+  return {b,rows,best};
+}
+function match(r,value){
+  if(!value.trim())return 'Untested';
+  let n;
+  try{
+    if(!/^[0-9]{1,9}(?:\.[0-9]{1,2})?$/.test(value.trim()))return 'Invalid';
+    const [whole,frac='']=value.trim().split('.');
+    n=Number(whole)*100+Number(frac.padEnd(2,'0'));
+  }catch{return 'Invalid'}
+  return n===r.sum?(n===r.high?'Both':'Per class'):n===r.high?'Per order':'Neither';
+}
+const el=id=>document.getElementById(id);
+function clearSheet(){
+  el('rows').replaceChildren();el('output').hidden=true;el('build').disabled=false;el('paper').disabled=true;el('error').textContent='';
+}
+function build(){
+  clearSheet();
+  let p;
+  try{p=plan(el('base').value,el('rates').value)}catch(e){el('error').textContent=e.message;return}
+  el('caption').textContent=p.rows.length+' test baskets · base '+money(p.b);
+  el('summary').textContent=p.best.gap?'Start with '+p.best.name+'. Largest two-class gap: '+money(p.best.gap)+'.':'No basket here can distinguish the modes. You need two positive class costs.';
+  const checks=[];
+  function tally(){
+    const counts={};
+    for(const cell of checks)counts[cell.textContent]=(counts[cell.textContent]||0)+1;
+    el('status').textContent=Object.entries(counts).map(([k,n])=>k+' '+n).join(' · ')+(counts['Per class']&&counts['Per order']?' — Mixed evidence. Check that all tests used the same method and zone.':'');
+  }
+  for(const r of p.rows){
+    const tr=el('rows').insertRow();
+    for(const v of [r.name,money(r.sum),money(r.high),money(r.gap)])tr.insertCell().textContent=v;
+    const input=document.createElement('input');input.inputMode='decimal';input.autocomplete='off';
+    input.setAttribute('aria-label','Observed shipping for '+r.name);
+    tr.insertCell().append(input);
+    const cell=tr.insertCell();checks.push(cell);cell.textContent='Untested';
+    input.oninput=()=>{cell.textContent=match(r,input.value);cell.dataset.state=['Neither','Invalid'].includes(cell.textContent)?'warn':'ok';tally()};
+  }
+  tally();el('output').hidden=false;el('build').disabled=true;el('paper').disabled=false;
+}
+el('base').oninput=el('rates').oninput=clearSheet;
+el('build').onclick=()=>{if(el('output').hidden)build()};
+el('paper').onclick=()=>window.print();
+build();
+</script>
+</html>
