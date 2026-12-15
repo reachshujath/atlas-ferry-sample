@@ -1,0 +1,4 @@
+sku,demand,North,South,East
+TEE,3,3,1,2
+CAP,2,?,2,1
+BAG,1,1,1,0

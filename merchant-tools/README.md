@@ -22,3 +22,4 @@
 | Review blank product fields before a Shopify overwrite | [Blank Impact](blank-impact/README.md) · Free | Compare two product CSVs and separate possible clears, omitted columns and missing evidence. |
 | Explain a limited free-item coupon | [Coupon Range](coupon-range/README.md) · Free | Check whether a discount fits the eligible units and see when multiple allocations give the same total. |
 | Check where returned goods were credited | [Return Echo](return-echo/README.md) · Free | Compare approved restocks with actual credits and separate location errors, net discrepancies and incomplete evidence. |
+| Find the fewest dispatch locations for one order | [Origin Plan](origin-plan/README.md) · Free | Check which warehouses can fill the whole order and what to verify before splitting it. |
