@@ -15,3 +15,4 @@
 | Check a free shipping promise after a WooCommerce discount | [Shipping Threshold](shipping-threshold/README.md) · Free | Compare the banner and checkout with your zone rule and print boundary tests. |
 | Review a WooCommerce download update | [Download Continuity](download-continuity/README.md) · Free | Compare download IDs across two product exports and flag changed file addresses without displaying private URLs. |
 | Check prepaid and cash-on-delivery promises by Indian PIN code | [PIN Promise](pin-promise/README.md) · Free | Compare shop and courier CSVs offline, separating explicit refusals from missing evidence. |
+| Review a change to shipping zone priority | [Zone Order](zone-order/README.md) · Free | Compare two numeric rule lists and see which postcode intervals change their first match. |
