@@ -17,3 +17,4 @@
 | Check prepaid and cash-on-delivery promises by Indian PIN code | [PIN Promise](pin-promise/README.md) · Free | Compare shop and courier CSVs offline, separating explicit refusals from missing evidence. |
 | Review a change to shipping zone priority | [Zone Order](zone-order/README.md) · Free | Compare two numeric rule lists and see which postcode intervals change their first match. |
 | Check a Shopify inventory CSV before import | [Stock Window](stock-window/README.md) · Free | Compare original, proposed and fresh counts to find stale quantities and wrong-column edits. |
+| Plan several offers from the same stock | [Shared Shelf](shared-shelf/README.md) · Free | Allocate whole packs against targets, protect held units and check component shortages. |
