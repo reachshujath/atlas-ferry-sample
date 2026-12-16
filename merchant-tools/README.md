@@ -23,3 +23,4 @@
 | Explain a limited free-item coupon | [Coupon Range](coupon-range/README.md) · Free | Check whether a discount fits the eligible units and see when multiple allocations give the same total. |
 | Check where returned goods were credited | [Return Echo](return-echo/README.md) · Free | Compare approved restocks with actual credits and separate location errors, net discrepancies and incomplete evidence. |
 | Find the fewest dispatch locations for one order | [Origin Plan](origin-plan/README.md) · Free | Check which warehouses can fill the whole order and what to verify before splitting it. |
+| Check a fixed-size assortment | [Pack Fit](pack-fit/README.md) · Free | Count feasible mixes under stock and quantity rules and find the fewest changes to a proposed pack. |
