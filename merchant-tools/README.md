@@ -27,3 +27,4 @@
 | Review WooCommerce categories before a CSV import | [Category Paths](category-paths/README.md) · Free | Check parent paths, spelling variants and possible comma mistakes against an approved list. |
 | Split an order into parcels by weight | [Parcel Count](parcel-count/README.md) · Free | Find the minimum parcel count, check the combined weight and print a packing sheet for up to 16 units. |
 | Group whole orders for a picking cart | [Batch Stops](batch-stops/README.md) · Free | Compare the current queue with the fewest rounds and the fewest shelf visits under two cart limits. |
+| Test a WooCommerce low-stock warning | [Stock Gap](stock-gap/README.md) · Free | See which decreases enter the warning range and which go straight to out of stock. |

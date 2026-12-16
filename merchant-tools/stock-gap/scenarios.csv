@@ -1,0 +1,10 @@
+scenario,before,drop,item_low,parent_low
+small,8,2,-,-
+warning,8,5,-,-
+sellout,8,8,-,-
+inherited,8,4,-,4
+unconfirmed,8,4,?,4
+zero,8,8,0,4
+resting,3,2,3,-
+last,3,3,3,-
+empty,0,1,-,-
