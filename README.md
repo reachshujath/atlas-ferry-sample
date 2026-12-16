@@ -151,3 +151,7 @@ Export before closing or reloading. Use a fresh session for each map or event la
 ## Preview broken links before removing map objects
 
 [Before Delete](before-delete/README.md) checks a group of Tiled object IDs together. Find properties that would lose a target, separate old problems and see which other objects to playtest. Free, offline and AI-assisted.
+
+## Join a moving tile animation
+
+[Phase Match](phase-match/README.md) compares the phase labels and frame durations of two loops. Find the exact frame and time to start a newly placed tile, or see why a fixed shift cannot keep the pair aligned. Free, offline and AI-assisted.
