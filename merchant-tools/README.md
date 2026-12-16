@@ -24,3 +24,4 @@
 | Check where returned goods were credited | [Return Echo](return-echo/README.md) · Free | Compare approved restocks with actual credits and separate location errors, net discrepancies and incomplete evidence. |
 | Find the fewest dispatch locations for one order | [Origin Plan](origin-plan/README.md) · Free | Check which warehouses can fill the whole order and what to verify before splitting it. |
 | Check a fixed-size assortment | [Pack Fit](pack-fit/README.md) · Free | Count feasible mixes under stock and quantity rules and find the fewest changes to a proposed pack. |
+| Review WooCommerce categories before a CSV import | [Category Paths](category-paths/README.md) · Free | Check parent paths, spelling variants and possible comma mistakes against an approved list. |
