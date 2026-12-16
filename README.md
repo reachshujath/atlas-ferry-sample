@@ -167,3 +167,7 @@ Export before closing or reloading. Use a fresh session for each map or event la
 ## Find missing terrain transitions
 
 [Terrain Gaps](terrain-gaps/README.md) compares direct edge or corner patterns in a Tiled JSON tileset. Print diagrams and check possible rotations or edits on a copy. Free, offline and AI-assisted.
+
+## Convert a tile object’s origin
+
+[Anchor Shift](anchor-shift/README.md) converts between nine anchor positions while preserving rotated corners. Compare the new coordinates and bounds with your renderer. Free, offline and AI-assisted.

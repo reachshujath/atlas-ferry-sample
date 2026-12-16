@@ -1,0 +1,4 @@
+object,x,y,width,height,degrees,anchor
+door,100,80,32,48,0,unspecified
+turned,100,80,32,48,90,bottomleft
+sign,10.5,20,18,10,-30,topright
