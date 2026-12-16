@@ -159,3 +159,7 @@ Export before closing or reloading. Use a fresh session for each map or event la
 ## Check where neighbouring maps meet
 
 [World Edges](world-edges/README.md) lists matching pixel ranges on both sides of a Tiled world boundary. Inspect open stretches, multiple neighbours and overlapping rectangles. Free, offline and AI-assisted.
+
+## Decode a flipped tile value
+
+[GID Lens](gid-lens/README.md) turns a signed or unsigned map value into tile flags and a candidate local ID. Check source corners, find an equivalent square rotation and mirror, or rebuild a test value. Free, offline and AI-assisted.
