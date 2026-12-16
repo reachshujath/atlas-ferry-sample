@@ -1,0 +1,216 @@
+{
+  "type": "tileset",
+  "name": "Practice",
+  "columns": 4,
+  "tilecount": 16,
+  "tilewidth": 16,
+  "tileheight": 16,
+  "image": "practice.png",
+  "imagewidth": 64,
+  "imageheight": 64,
+  "wangsets": [
+    {
+      "name": "Paths",
+      "type": "edge",
+      "tile": -1,
+      "colors": [
+        {
+          "name": "Grass",
+          "color": "#119988",
+          "probability": 1,
+          "tile": 0
+        },
+        {
+          "name": "Road",
+          "color": "#cc8800",
+          "probability": 1,
+          "tile": 15
+        }
+      ],
+      "wangtiles": [
+        {
+          "tileid": 0,
+          "wangid": [
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "tileid": 1,
+          "wangid": [
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            2,
+            0
+          ]
+        },
+        {
+          "tileid": 2,
+          "wangid": [
+            1,
+            0,
+            1,
+            0,
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "tileid": 4,
+          "wangid": [
+            1,
+            0,
+            2,
+            0,
+            1,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "tileid": 5,
+          "wangid": [
+            1,
+            0,
+            2,
+            0,
+            1,
+            0,
+            2,
+            0
+          ]
+        },
+        {
+          "tileid": 6,
+          "wangid": [
+            1,
+            0,
+            2,
+            0,
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "tileid": 7,
+          "wangid": [
+            1,
+            0,
+            2,
+            0,
+            2,
+            0,
+            2,
+            0
+          ]
+        },
+        {
+          "tileid": 8,
+          "wangid": [
+            2,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "tileid": 9,
+          "wangid": [
+            2,
+            0,
+            1,
+            0,
+            1,
+            0,
+            2,
+            0
+          ]
+        },
+        {
+          "tileid": 11,
+          "wangid": [
+            2,
+            0,
+            1,
+            0,
+            2,
+            0,
+            2,
+            0
+          ]
+        },
+        {
+          "tileid": 12,
+          "wangid": [
+            2,
+            0,
+            2,
+            0,
+            1,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "tileid": 13,
+          "wangid": [
+            2,
+            0,
+            2,
+            0,
+            1,
+            0,
+            2,
+            0
+          ]
+        },
+        {
+          "tileid": 14,
+          "wangid": [
+            2,
+            0,
+            2,
+            0,
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "tileid": 15,
+          "wangid": [
+            2,
+            0,
+            2,
+            0,
+            2,
+            0,
+            2,
+            0
+          ]
+        }
+      ]
+    }
+  ]
+}

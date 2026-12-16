@@ -163,3 +163,7 @@ Export before closing or reloading. Use a fresh session for each map or event la
 ## Decode a flipped tile value
 
 [GID Lens](gid-lens/README.md) turns a signed or unsigned map value into tile flags and a candidate local ID. Check source corners, find an equivalent square rotation and mirror, or rebuild a test value. Free, offline and AI-assisted.
+
+## Find missing terrain transitions
+
+[Terrain Gaps](terrain-gaps/README.md) compares direct edge or corner patterns in a Tiled JSON tileset. Print diagrams and check possible rotations or edits on a copy. Free, offline and AI-assisted.
