@@ -155,3 +155,7 @@ Export before closing or reloading. Use a fresh session for each map or event la
 ## Join a moving tile animation
 
 [Phase Match](phase-match/README.md) compares the phase labels and frame durations of two loops. Find the exact frame and time to start a newly placed tile, or see why a fixed shift cannot keep the pair aligned. Free, offline and AI-assisted.
+
+## Check where neighbouring maps meet
+
+[World Edges](world-edges/README.md) lists matching pixel ranges on both sides of a Tiled world boundary. Inspect open stretches, multiple neighbours and overlapping rectangles. Free, offline and AI-assisted.

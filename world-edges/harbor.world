@@ -1,0 +1,9 @@
+{
+  "type": "world",
+  "maps": [
+    {"fileName":"pier.tmx", "x":-96, "y":-32, "width":96, "height":160},
+    {"fileName":"market.tmx", "x":0, "y":-64, "width":64, "height":112},
+    {"fileName":"canal.tmx", "x":0, "y":32, "width":96, "height":64},
+    {"fileName":"tower.tmx", "x":0, "y":128, "width":64, "height":64}
+  ]
+}
