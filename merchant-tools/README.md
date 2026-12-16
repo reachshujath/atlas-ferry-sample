@@ -25,3 +25,4 @@
 | Find the fewest dispatch locations for one order | [Origin Plan](origin-plan/README.md) · Free | Check which warehouses can fill the whole order and what to verify before splitting it. |
 | Check a fixed-size assortment | [Pack Fit](pack-fit/README.md) · Free | Count feasible mixes under stock and quantity rules and find the fewest changes to a proposed pack. |
 | Review WooCommerce categories before a CSV import | [Category Paths](category-paths/README.md) · Free | Check parent paths, spelling variants and possible comma mistakes against an approved list. |
+| Split an order into parcels by weight | [Parcel Count](parcel-count/README.md) · Free | Find the minimum parcel count, check the combined weight and print a packing sheet for up to 16 units. |
