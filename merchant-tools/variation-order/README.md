@@ -21,4 +21,10 @@ The worksheet trims spaces at field edges and compares case-sensitive text. Use 
 
 [WooCommerce documentation](https://woocommerce.com/document/variable-product/) explains how the first match applies when variations overlap. A [merchant support discussion](https://wordpress.org/support/topic/issue-with-any-option-in-a-product-variation/) illustrates the problem. Intentional gaps and fallbacks are common. This model does not read your live shop or predict stock handling, hidden variations, extensions or custom sorting. It does not change any products.
 
-Independent, AI-assisted tool. [More tools for shop teams](../README.md), including stock reconciliation and the separate Variant Picklist preview for checking orders after purchase.
+## Check the picked item
+
+If Navy / M and Navy / L share the parent SKU, can the picker tell them apart? [WooCommerce can reuse the parent SKU](https://woocommerce.com/document/variable-product/) when a variation has none. Check that your order export shows the selected colour and size on each item row. A SKU alone can’t distinguish those two shirts.
+
+For a printable list, compare your export with the free sample CSV, PDF and walkthrough under **Download demo** on [Variant Picklist for WooCommerce](https://reachshujath.itch.io/variant-picklist). Our separate offline tool starts at $7. It needs a CSV or TSV with one row per item, an order number, quantity and a product name or SKU. It can’t recover options missing from the export.
+
+Independent, AI-assisted worksheet. [More tools for shop teams](../README.md).
