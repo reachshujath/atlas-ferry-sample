@@ -2,7 +2,17 @@
 
 When an artist swaps two cells in a sprite sheet, Tiled still uses the original local tile IDs. A collision shape can move onto a lamp, and an animation can play the wrong frames. This free example lets you inspect the three files side by side.
 
+## Try the free Harbor walkthrough without Python
+
+1. On [Atlas Ferry on itch.io](https://reachshujath.itch.io/atlas-ferry), find **Download demo**. Extract `Atlas-Ferry-Harbor-Demo.zip` and open `index.html` in a desktop browser.
+2. Choose **Barrier collision**. The artist repainted the barrier, so matching pixels alone can’t tell you where its collision rectangle belongs.
+3. To check the result in Tiled, open `harbor-expected.tsj` beside the extracted PNGs. The rectangle moved from tile 2 to tile 7. Tile 6 kept its decoration property.
+
+The walkthrough uses fixed examples. **For your own files**, Atlas Ferry ($7 minimum) runs offline in desktop Chrome or Edge. It transfers tile metadata between two external `.tsj` tilesets, each using one PNG with the same tile dimensions. You choose matches for repainted tiles. If you need to change tile IDs already placed in a `.tmj` map, this tool leaves those IDs untouched.
+
 ## Run the example
+
+The separate two-tile example below uses Python.
 
 Download [two_tile_example.py](two_tile_example.py) and run it with Python 3 in a directory where you can create files. It uses the Python standard library.
 
@@ -18,7 +28,9 @@ The script creates a new directory named `atlas-ferry-two-tile`. Open the follow
 | `new.tsj` | The artist swapped the wall and lamp in `new.png`. The destination starts with no annotations. |
 | `expected.tsj` | The wall at tile 1 has the rectangle. The lamp at tile 0 plays frame 0 for 220 ms, then frame 1 for 140 ms. |
 
-Atlas Ferry is an offline browser utility for transferring metadata between compatible external Tiled tilesets. The full utility is available on [itch.io](https://reachshujath.itch.io/atlas-ferry). This repository contains a free worked example. If you face this problem in your own game, the [issue tracker](https://github.com/reachshujath/atlas-ferry-sample/issues) is open for a short description of the file format and what you had to rebuild. Please use a synthetic example if you include files.
+**Verification.** The Atlas Ferry 1.0.0 transfer code reproduced both expected tilesets, including the two animation timings above. The Harbor test used a manual match from 2 to 7 for the repainted barrier.
+
+If you face this problem in your own game, the [issue tracker](https://github.com/reachshujath/atlas-ferry-sample/issues) is open for a short description of the file format and what you had to rebuild. Please use a synthetic example if you include files.
 
 You may use and adapt the fixture generator and its outputs for personal and commercial game development, testing and teaching. AI assisted with the code and documentation. This project is independent of Tiled.
 
