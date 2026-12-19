@@ -5,7 +5,7 @@
 | Review the alternative text in a product gallery | [Image Copy Review](image-copy-review/README.md) · Free | A printable worksheet from saved HTML pages, with an image reference and room for revised wording. |
 | Resolve differences between two physical stock counts | [Second Count](second-count/README.md) · Free | A reconciliation sheet for two bin-and-SKU count files. |
 | Find repeated or incomplete product options in a feed | [Feed Families](feed-families/README.md) · Free | Check groups in a prepared CSV or TSV, including custom options like memory. |
-| Pick orders without losing the shopper's size, colour or SKU | [Variant Picklist for WooCommerce](https://reachshujath.itch.io/variant-picklist) · $7 minimum | An offline picklist from a compatible line-item CSV. The storefront includes a free sample CSV, PDF and walkthrough to check the format. |
+| Pick orders without losing the shopper's size, colour or SKU | [Variant Picklist for WooCommerce](https://reachshujath.itch.io/variant-picklist) · $7 minimum | Print by bin or order from a CSV or TSV. [Check your export against four sample lines](#will-my-order-export-work) before buying. |
 | Check shipping classes after a catalogue edit | [Shipping Class Changes](shipping-class-changes/README.md) · Free | Compare two exports by product ID and print the rows that need review. |
 | Verify a Shopify redirect import | [Redirect Receipt](redirect-receipt/README.md) · Free | Check a fresh export against the original export and imported rows. Print discrepancies, including changes outside the batch. |
 | Check when a WooCommerce sale will end on CSV reimport | [Sale Window](sale-window/README.md) · Free | Compare date-only rows with the intended last day and flag possible next-day workarounds. |
@@ -28,3 +28,23 @@
 | Split an order into parcels by weight | [Parcel Count](parcel-count/README.md) · Free | Find the minimum parcel count, check the combined weight and print a packing sheet for up to 16 units. |
 | Group whole orders for a picking cart | [Batch Stops](batch-stops/README.md) · Free | Compare the current queue with the fewest rounds and the fewest shelf visits under two cart limits. |
 | Test a WooCommerce low-stock warning | [Stock Gap](stock-gap/README.md) · Free | See which decreases enter the warning range and which go straight to out of stock. |
+
+## Will my order export work?
+
+Find one order with two different products in your export. Can you see the order number on **both** rows? In this synthetic Variant Picklist example, order `01042` needs a tee from A-02 and two totes from B-04. The totes share one line with quantity 2.
+
+| Bin | Order | Product | SKU | Colour | Size | Qty |
+| --- | --- | --- | --- | --- | --- | ---: |
+| A-02 | 01042 | Everyday Tee | TEE-NV-M | Navy | M | 1 |
+| A-02 | 01043 | Everyday Tee | TEE-BK-M | Black | M | 1 |
+| A-02 | 01044 | Everyday Tee | TEE-NV-L | Navy | L | 1 |
+| B-04 | 01042 | Canvas Tote | TOTE-NT | Natural | One size | 2 |
+
+**3 orders · 4 pick lines · 5 units.** All four rows were checked against the sample CSV and printable PDF. Keep the leading zeros when comparing order numbers.
+
+- **Ready to compare** — Use a UTF-8 CSV or TSV with one row per physical order line. Include the order number, quantity and either product name or SKU on every row. Include bins and distinguishing options if you need them on paper.
+- **Change the export first** — If several products sit in one cell, export individual lines. If you already use [WooCommerce Customer / Order / Coupon Export](https://woocommerce.com/document/ordercustomer-csv-export/), look for **Default – One row per item CSV format**.
+
+Under **Download demo** on [Variant Picklist for WooCommerce](https://reachshujath.itch.io/variant-picklist), the free ZIP includes the CSV, PDF and walkthrough. The $7 minimum edition prints your own exports offline in a desktop browser. It leaves store stock and order status unchanged.
+
+AI assisted with this guide, the example and the software.
